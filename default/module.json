@@ -1,0 +1,10 @@
+{
+  "schema": 2,
+  "provides": [
+    "repository"
+  ],
+  "imports": [
+    "self:editorconfig",
+    "self:gitattributes"
+  ]
+}
