@@ -16,4 +16,14 @@ imports = [
 
 The default provides Git and a digest-pinned devenv devcontainer. Rust adds Cargo, rustc, rustfmt and the `check-rust` formatting script. Both use the consumer's packages. Add project tools to `perSystem.devenv.shells.default.packages`. Commit `flake.lock` independently of the template lock. Enter with `nix develop --impure` so devenv can locate the working directory.
 
+The default starts the Dev Container through the project's flake, not the image's standalone `devenv` CLI. Commit `.devcontainer/devcontainer.json` for discovery. Preview it before shell entry (which overwrites the file) by exposing devenv's existing artifact in your `perSystem` module:
+
+```nix
+packages.devcontainer = config.devenv.shells.default.files.".devcontainer/devcontainer.json".file;
+```
+
+Compare `nix build --no-update-lock-file --no-link --print-out-paths .#devcontainer`'s output file with the checkout in CI. Do not separately template it.
+
+For projects using oxfmt, also import `inputs.repository.flakeModules.oxfmt`. It adds the consumer's `pkgs.oxfmt` to the shell and formats that native artifact before copy or preview, using its repository-relative path. Supported configuration: defaults or tracked regular `.editorconfig`, `.oxfmtrc.json` and `.oxfmtrc.jsonc` files at the root and in `.devcontainer/`. Projects using executable configs or other inputs need their own integration. Keep normal formatting checks enabled. Recheck the internal `files` interface when upgrading devenv.
+
 Edit the payloads in the module directories. Run `template-engine plan`, review the diff, then `template-engine apply --expect REVIEW_ID` and `template-engine check`. Commit the generated files and ownership state with the sources.
