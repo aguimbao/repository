@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "outputs": [
+    {
+      "id": "ignore",
+      "file": "ignore",
+      "path": ".gitignore",
+      "slots": [
+        "patterns"
+      ]
+    }
+  ]
+}

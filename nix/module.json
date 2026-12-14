@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "imports": [
+    "self:gitignore"
+  ],
+  "provides": [
+    "nix"
+  ],
+  "outputs": [
+    {
+      "id": "ignore",
+      "file": "ignore",
+      "extend": "self:gitignore:ignore#patterns"
+    }
+  ]
+}

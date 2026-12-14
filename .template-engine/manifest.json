@@ -1,6 +1,7 @@
 {
   "schema": 2,
   "imports": [
-    "self:default"
+    "self:default",
+    "self:gitignore"
   ]
 }

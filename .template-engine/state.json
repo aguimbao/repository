@@ -16,6 +16,14 @@
         ],
         "sha256": "72fdbedbce3bd023d07d3619730e25b81b756e435f416846f7e019250e737c7b"
       }
+    ],
+    ".gitignore": [
+      {
+        "origins": [
+          "self:gitignore:ignore"
+        ],
+        "sha256": "d9372cc46dddd0f9c9d15b454146400fe923f60e993d68ef991e0f458a578e2f"
+      }
     ]
   }
 }

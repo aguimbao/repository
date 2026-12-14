@@ -3,6 +3,9 @@
   "modules": {
     "default": "default",
     "editorconfig": "editorconfig",
-    "gitattributes": "gitattributes"
+    "gitattributes": "gitattributes",
+    "gitignore": "gitignore",
+    "rust": "rust",
+    "nix": "nix"
   }
 }
